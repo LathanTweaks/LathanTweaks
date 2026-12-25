@@ -13,6 +13,21 @@ I build local command-line tools for a question PC gamers run into all the time:
 | **[SensorCheck](https://github.com/LathanTweaks/sensorcheck)** | Find out whether heat, clock drops, or hardware errors line up with a slowdown. | HWiNFO sensor CSV |
 | **[DxDigest](https://github.com/LathanTweaks/dxdigest)** | Turn a long support report into a short list of driver, display, and storage findings. | DxDiag text report |
 
+## A practical troubleshooting workflow
+
+1. **Before changing Windows:** scan any proposed tweak with TweakAudit. Review
+   the findings; a clean report is not proof a script is safe.
+2. **Measure one change:** use FrameStat with at least four comparable runs on
+   each side. Record the same scene, duration and settings except for the change
+   under test.
+3. **If a slowdown appears:** use SensorCheck on HWiNFO logs from the same
+   test interval. Look for evidence of heat, clock changes, or hardware errors.
+4. **If the PC restarts or crashes:** collect Windows System events for CrashTrail.
+   Use DxDigest on a DxDiag export to summarize storage, display and driver details.
+
+Start with the tool that matches the symptom. None of the tools promises to
+repair every problem or improve FPS automatically.
+
 ## Try FrameStat without recording a game
 
 Clone [FrameStat](https://github.com/LathanTweaks/framestat), open the checkout,
@@ -35,6 +50,8 @@ instructions first. Keep original logs private: remove computer names, usernames
 file paths, hardware identifiers, and anything else you do not want to publish.
 A synthetic reproduction is welcome if you cannot share the original.
 
-The tools are MIT-licensed Python command-line projects with no runtime
-dependencies. They analyze files locally and do not apply tweaks. Each project
+The tools are MIT-licensed Python projects with no third-party runtime
+dependencies. They analyze files locally and do not automatically apply tweaks.
+TweakAudit's optional undo command reads the Windows registry and writes a
+separate backup file; importing that backup is a separate user action. Each project
 documents its supported inputs, limitations, and test coverage.
