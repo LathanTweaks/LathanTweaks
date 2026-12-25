@@ -1,6 +1,6 @@
 # LathanTweaks
 
-I build local command-line tools for a question PC gamers run into all the time:
+I build local desktop and command-line tools for a question PC gamers run into all the time:
 **did that change help, and if not, what does the evidence say?**
 
 ## The five tools
@@ -27,6 +27,16 @@ I build local command-line tools for a question PC gamers run into all the time:
 
 Start with the tool that matches the symptom. None of the tools promises to
 repair every problem or improve FPS automatically.
+
+## Prefer a window to a command prompt?
+
+The tools are being upgraded with optional desktop interfaces while keeping their
+command-line entry points for automation. The flagship
+[FrameStat desktop interface and launch instructions](https://github.com/LathanTweaks/framestat/pull/7)
+are available for review. Once the desktop changes are merged, Windows users
+with Python and Tk installed can double-click the source launcher described in
+the project README. No standalone installer is required. See each repository
+for the current release and launch instructions.
 
 ## Try FrameStat without recording a game
 
